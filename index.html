@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Niche app</title>
+<meta name="claude:search" content="Phone-style app for The Niche, a weekend talk show. People search the show's YouTube videos, save favourites, watch them on a player screen, and send a request to be on the show through WhatsApp. Dark blue, cream and copper, with a tab bar and a large microphone. Also: talk show app, video app.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1b28">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1b28;--up:#12293b;--blue:#2a6a96;--cream:#f0ebe2;--dim:#b3c1cc;--cop:#e59a6b;--line:#24435a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--cream);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Figtree,system-ui,sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:32px}h2{font-size:21px}h3{font-size:17px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cop);outline-offset:2px}
+svg{display:block}.ic{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px}.bar img{width:44px;height:44px}.bar b{font:600 20px Fredoka,sans-serif}
+main{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.scr{padding:8px 18px 32px;max-width:900px;margin:auto}.scr[hidden]{display:none}
+.scr:not([hidden]){animation:in .22s ease-out}@keyframes in{from{opacity:.3;transform:translateY(8px)}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--up);border-top:1px solid var(--line);padding:6px 6px 8px}
+.tabs a{display:grid;justify-items:center;gap:3px;min-height:54px;align-content:center;font-size:13px;font-weight:600;color:var(--dim);border-radius:14px}
+.tabs a[aria-current]{color:var(--cop)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;font-weight:600;background:var(--cop);color:#1d120b}
+.btn.q{background:none;color:var(--cream);border:1.5px solid #5f8299}
+@media(min-width:900px){.app{grid-template:auto minmax(0,1fr)/112px minmax(0,1fr)}.bar{grid-column:2}.tabs{grid-area:1/1/3/2;grid-template-columns:1fr;grid-auto-rows:74px;align-content:center;border:0;border-right:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="app">
+<header class="bar"><img src="logo.png" alt=""><b id="ttl">The Niche</b></header>
+<main id="main">
+
+<style>
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(160deg,#2f76a5,#16405e 60%,#0f2c42);min-height:min(56vh,410px);display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero>div{position:relative;max-width:340px}
+.hero p{margin:6px 0 16px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin:26px 0 10px}.hd a{color:var(--cop);font-weight:600;min-height:44px;display:flex;align-items:center}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px 10px;scroll-padding:18px}
+.til{flex:0 0 200px;scroll-snap-align:start}.til h3{margin-top:9px}
+.art{position:relative;border-radius:18px;background:var(--c);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.art i{width:5px;border-radius:9px;background:#f0ebe2;opacity:.85}
+.inv{margin-top:20px;border-radius:24px;background:var(--cream);color:#12293b;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}.inv p{max-width:44ch}.inv .btn{background:#16405e;color:#fff}
+.til h3,.it h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}.it h3{font-size:16px}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abt{margin-top:26px;color:var(--dim)}.abt h2{color:var(--cream);margin-bottom:6px}.abt p{max-width:62ch}.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+<section class="scr" id="s-home">
+<div class="hero"><svg viewBox="0 0 400 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#0c2536"/><stop offset=".45" stop-color="#2d6d99"/><stop offset="1" stop-color="#0d2a3e"/></linearGradient><radialGradient id="r" cx=".38" cy=".3"><stop stop-color="#5b9cc6"/><stop offset="1" stop-color="#143a55"/></radialGradient><pattern id="m" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H9M0 0V9" stroke="#0a2233" stroke-width="2.4"/></pattern></defs>
+<g fill="none" stroke="#f0ebe2"><circle cx="292" cy="98" r="105" opacity=".2" stroke-width="2"/><circle cx="292" cy="98" r="145" opacity=".13" stroke-width="2"/><circle cx="292" cy="98" r="190" opacity=".08" stroke-width="2"/></g>
+<g transform="rotate(48 292 98)"><path d="M256 140H328L313 390H271Z" fill="url(#g)"/><rect x="250" y="128" width="84" height="17" rx="6" fill="#e59a6b"/><rect x="250" y="128" width="84" height="5" rx="2.5" fill="#f7c7a5"/><circle cx="292" cy="80" r="60" fill="url(#r)"/><circle cx="292" cy="80" r="60" fill="url(#m)" opacity=".6"/><rect x="231" y="76" width="122" height="9" rx="4" fill="#e59a6b"/><rect x="284" y="180" width="16" height="34" rx="8" fill="#0a2233"/></g></svg>
+<div><h1>Where Innovation Meets Conversation</h1><p>A weekend talk show with Jidia Gasana</p><a class="btn" id="play" href="#watch">Play featured video</a></div></div>
+<div class="hd"><h2>Videos</h2><a href="#videos">See all</a></div><div class="row" id="row"></div>
+<div class="inv"><div><h2>Have a story to share?</h2><p>Tell us your idea and ask to be on the show.</p></div><a class="btn" href="#join">Be on the show</a></div>
+<div class="abt"><h2>About The Niche</h2><p>Hosted by Jidia Gasana at the UniPod. Innovators, entrepreneurs and tech enthusiasts talk honestly about the ideas shaping tomorrow.</p><div class="lk"><a class="btn q" href="https://www.youtube.com/@TheNiche2025" target="_blank" rel="noopener">YouTube</a><a class="btn q" href="https://www.instagram.com/theniche_talkshow" target="_blank" rel="noopener">Instagram</a></div></div>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;margin:12px 0 14px}.seg button{min-height:44px;padding:8px 18px;border-radius:99px;background:var(--up);font-weight:600;color:var(--dim)}.seg [aria-pressed=true]{background:var(--cream);color:#12293b}
+.lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.it{display:flex;align-items:center;background:var(--up);border-radius:20px;padding:10px}.it>a{flex:1;display:flex;align-items:center;gap:14px}.it .art{flex:0 0 104px}.it small{font-size:14px;color:var(--dim)}
+.sv{width:48px;height:48px;display:grid;place-items:center;color:var(--dim)}.sv[aria-pressed=true]{color:var(--cop)}.sv[aria-pressed=true] svg{fill:currentColor}
+.emp{text-align:center;padding:14vh 20px;color:var(--dim)}.emp svg{width:54px;height:54px;margin:0 auto 14px;color:var(--cop)}.emp h2{color:var(--cream)}.emp .btn{margin-top:18px}
+</style>
+<section class="scr" id="s-videos" hidden><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"><div class="seg" id="seg"><button data-f="all" aria-pressed="true">All</button><button data-f="new" aria-pressed="false">Not opened yet</button></div><div class="lst" id="all"></div></section>
+<section class="scr" id="s-saved" hidden><div class="lst" id="sav"></div><div class="emp" id="emp"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg><h2>No saved videos yet</h2><p>Tap the bookmark beside a video to keep it here.</p><a class="btn" href="#videos">Browse videos</a></div></section>
+
+<style>
+#s-watch{padding-top:0}.ply{position:relative;aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;margin-bottom:16px}.ply iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.ply .art{width:100%;height:100%;border-radius:0}
+.off{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;background:rgba(11,27,40,.74)}
+.wt{display:flex;gap:10px;align-items:start;justify-content:space-between}.wt h2{line-height:1.25}#s-watch .nx{margin:22px 0 10px}
+</style>
+<section class="scr" id="s-watch" hidden><div class="ply" id="ply"></div><div class="wt"><h2 id="wt"></h2><button class="sv" id="ws" aria-label="Save this video"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div><h2 class="nx">Up next</h2><div class="lst" id="nxt"></div></section>
+
+<style>
+form{display:grid;gap:16px;max-width:560px}label{display:grid;gap:6px;font-weight:600}input,textarea{width:100%;font:16px/1.5 Figtree,sans-serif;color:var(--cream);background:var(--up);border:1.5px solid #5f8299;border-radius:16px;padding:12px 15px}
+#join-p{color:var(--dim);margin:4px 0 18px;max-width:52ch}#note{color:var(--dim);font-size:15px}.call{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#s-join h2{margin-top:28px}
+</style>
+<section class="scr" id="s-join" hidden><p id="join-p">Tell us who you are and what you want to talk about. We'll get your message on WhatsApp.</p>
+<form id="jf"><label for="fName">Your name<input id="fName" autocomplete="name" maxlength="80" required></label><label for="fPhone">Phone number<input id="fPhone" type="tel" autocomplete="tel" maxlength="30" required></label><label for="fTopic">Your topic<input id="fTopic" maxlength="120" required></label><label for="fMsg">Tell us more (optional)<textarea id="fMsg" rows="4" maxlength="800"></textarea></label><a class="btn" id="wa" href="https://wa.me/250788312193" target="_blank" rel="noopener">Continue in WhatsApp</a><button class="btn q" type="button" id="cpy">Copy message</button><p id="note" role="status">WhatsApp opens with everything you wrote. Press send there to finish. The app does not store your details.</p></form>
+<h2>Prefer to call?</h2><div class="call"><a class="btn q" href="tel:0788312193">0788 312 193</a><a class="btn q" href="tel:0731000151">0731 000 151</a></div></section>
+</main>
+<nav class="tabs" aria-label="Main">
+<a href="#home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#videos"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>Videos</a>
+<a href="#saved"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg>Saved</a>
+<a href="#join"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg>Join show</a></nav></div>
+<script>{
+/* Add a video: put its YouTube id and its title. The first is featured. */
+const VIDEOS=[
+["7uA7H3iv8D0","Entrepreneurship Explained by an 11 yr old"],
+["_BabSlDyY5w","All in one Wooden Poultry Cage Home Grown Solution: Interview with RUTEC"],
+["BhZJT5Jkq88","Building a Sustainable & Resilient Business using the 4Ps"],
+["_CoZi6-kmvU","Will AI Take Our Jobs? What are The Opportunities? Emerging Technologies Expert, Victor Muvunyi"],
+["OYR9lJsuPGQ","Rwanda's Big Strides in the Cashless Agenda"],
+["zJS5OGdNETs","\"The Cashless Journey\" with Patrick Who Founded a regional Fintech, Mobicash in 2007"],
+["BtVXqH2cRC8","Opportunities for Women in ICT: Kevine, Founder of Natcom, a 13 Year Old Rwandan Training Center"],
+["ZTGfcWAKiSc","Richard Muhirwa explains his UAV project as a Rwandan Innovator"],
+["eC8inc27rRs","AI Demystified by Victor Muvunyi who Revisited The Niche"],
+["BCBC7Zm0XSw","How Virtual Tours Are Impacting Business Marketing: Innorios CTO"],
+["NHg-zOXoN_U","12 Yr old Daniel Developed a Chatbot to Deal with Bullying"],
+["EpWwDq8sFgA","Self Vending IoT Embedded Kiosk for Reproductive Health"],
+["LPgSsyusYGs","Insights on the Future of Work & Technology Evolution; Emmanuel The Career Coach"],
+["AElniklfS3w","The Niche Shades Light on its Weekend Kids Tech Bootcamp with MODIGI Tech Online Academy"],
+["6erVUxiuQpU","Ejolabs' Kinyarwanda AI, Ejochat will drive adoption in Rural Areas"]].map(([id,t],i)=>({id,t:t||"Video "+(i+1),i}));
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k))||[])}catch{return new Set}},keep=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch{}};
+const saved=load("niche-saved"),seen=load("niche-seen");let filt="all",cur=VIDEOS[0].id,tap=false;
+/* YouTube players only load on your own web address, not inside Claude. */
+const CAN=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);window.CAN_YT=CAN;
+const url=v=>"https://www.youtube.com/watch?v="+v.id,col=["#2a6a96","#a65f38","#3d5568","#1d7f86"];
+const art=v=>`<div class="art" style="--c:${col[v.i%4]}" aria-hidden="true">${[...v.id].map(c=>`<i style="height:${16+c.charCodeAt(0)*7%52}%"></i>`).join("")}<img src="pics/v-${v.id}.jpg" alt="" loading="lazy" onerror="if(CAN_YT&&!this.dataset.t){this.dataset.t=1;this.src='https://i.ytimg.com/vi/${v.id}/mqdefault.jpg'}else this.remove()"></div>`;
+const item=v=>`<div class="it"><a data-v="${v.id}" href="#watch">${art(v)}<div><h3>${esc(v.t)}</h3><small>${seen.has(v.id)?"Opened":"Watch"}</small></div></a><button class="sv" data-s="${v.id}" aria-pressed="${saved.has(v.id)}" aria-label="Save ${esc(v.t)}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></div>`;
+const draw=()=>{const w=$("#q").value.trim().toLowerCase(),l=VIDEOS.filter(v=>(filt=="all"||!seen.has(v.id))&&v.t.toLowerCase().includes(w));$("#all").innerHTML=l.map(item).join("")||`<p>${w?"No video matches that search.":"You have opened every video."}</p>`;
+const s=VIDEOS.filter(v=>saved.has(v.id));$("#sav").innerHTML=s.map(item).join("");$("#emp").hidden=s.length>0;
+const n=VIDEOS.findIndex(v=>v.id==cur);$("#nxt").innerHTML=[...VIDEOS.slice(n+1),...VIDEOS.slice(0,n)].slice(0,5).map(item).join("");$("#ws").setAttribute("aria-pressed",saved.has(cur))};
+const watch=()=>{const v=VIDEOS.find(v=>v.id==cur);$("#wt").textContent=v.t;
+$("#ply").innerHTML=CAN?`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1${tap?"&autoplay=1":""}" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+:`${art(v)}<div class="off"><p>Videos play here once the app is on its own web address.</p><a class="btn" href="${url(v)}" target="_blank" rel="noopener">Watch on YouTube for now</a></div>`;seen.add(v.id);keep("niche-seen",seen);draw()};
+$("#q").oninput=()=>draw();
+$("#ws").onclick=()=>{saved.has(cur)?saved.delete(cur):saved.add(cur);keep("niche-saved",saved);draw()};
+$("#row").innerHTML=VIDEOS.slice(1,8).map(v=>`<a class="til" data-v="${v.id}" href="#watch">${art(v)}<h3>${esc(v.t)}</h3></a>`).join("");
+$("#play").dataset.v=VIDEOS[0].id;
+$("#main").addEventListener("click",e=>{const b=e.target.closest("[data-s]"),a=e.target.closest("[data-v]");
+if(b){const id=b.dataset.s,box=b.closest(".lst").id;saved.has(id)?saved.delete(id):saved.add(id);keep("niche-saved",saved);draw();$(`#${box} [data-s="${id}"]`)?.focus()}
+if(a){e.preventDefault();cur=a.dataset.v;tap=true;location.hash=="#watch"?go():location.hash="watch"}});
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;$$("#seg button").forEach(x=>x.setAttribute("aria-pressed",x==b));draw()};
+const T={home:"The Niche",videos:"Videos",saved:"Saved",join:"Be on the show",watch:"Now playing"};
+const go=()=>{const h=T[location.hash.slice(1)]?location.hash.slice(1):"home";for(const k in T)$("#s-"+k).hidden=k!=h;$("#ttl").textContent=T[h];$$(".tabs a").forEach(a=>a.hash=="#"+(h=="watch"?"videos":h)?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));$("#main").scrollTop=0;h=="watch"?watch():$("#ply").innerHTML=""};
+addEventListener("hashchange",go);
+const F=["fName","fPhone","fTopic","fMsg"],val=i=>$("#"+i).value.trim();
+const msg=()=>`Hello, I would like to be on The Niche.\n\n*Name:* ${val("fName")}\n*Phone number:* ${val("fPhone")}\n*Topic:* ${val("fTopic")}\n*Tell us more:* ${val("fMsg")||"(left empty)"}`;
+const upd=()=>$("#wa").href="https://wa.me/250788312193?text="+encodeURIComponent(msg());
+$("#jf").oninput=upd;$("#jf").onsubmit=e=>e.preventDefault();$("#jf").onchange=upd;$("#wa").onclick=e=>{upd();if(!$("#jf").reportValidity())e.preventDefault()};
+$("#cpy").onclick=async()=>{if(!$("#jf").reportValidity())return;try{await navigator.clipboard.writeText(msg());$("#note").textContent="Copied. Paste it into a message to 0788 312 193."}catch{$("#note").textContent="Copying is blocked here. Please call 0788 312 193."}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(F.map(i=>[i,$("#"+i).value])));hot?.ready?.(d=>{F.forEach(i=>{if(d?.[i])$("#"+i).value=d[i]});upd()});
+draw();upd();go();
+}</script></body></html>
